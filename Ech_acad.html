@@ -1,0 +1,1224 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ÉchangeAcad — Permutation Universitaire Algérie</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --green:#1a7a4a;--gl:#e8f5ee;--gold:#c9932a;
+  --bg:#f4f7f2;--card:#fff;--border:#d5e3cc;
+  --text:#1a2b1c;--muted:#6b8070;
+  --sh:0 2px 18px rgba(26,122,74,.09);--r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+body::before{content:'';position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(ellipse 80% 60% at 8% 15%,rgba(46,204,113,.08) 0%,transparent 55%),
+    radial-gradient(ellipse 60% 70% at 92% 85%,rgba(201,147,42,.06) 0%,transparent 55%),
+    linear-gradient(155deg,#eef7f0 0%,#f8faf5 55%,#f0f4eb 100%);}
+
+/* ── NAV ── */
+nav{background:rgba(255,255,255,.93);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);padding:0 32px;
+    position:sticky;top:0;z-index:200;display:flex;align-items:center;
+    justify-content:space-between;height:64px;}
+.logo{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;
+      color:var(--green);display:flex;align-items:center;gap:10px;}
+.logo-flag{display:flex;gap:2px;}
+.logo-flag span{width:5px;height:20px;border-radius:2px;}
+.nav-links{display:flex;gap:4px;align-items:center;}
+.nb{background:none;border:none;padding:8px 16px;font-family:'DM Sans',sans-serif;
+    font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;border-radius:8px;transition:all .2s;}
+.nb:hover,.nb.active{background:var(--gl);color:var(--green);}
+.nb.cta{background:var(--green);color:#fff;margin-left:6px;}
+.nb.cta:hover{background:#155c38;}
+/* user pill */
+.user-pill{display:none;align-items:center;gap:8px;background:var(--gl);
+           padding:6px 14px 6px 8px;border-radius:100px;font-size:13px;font-weight:600;color:var(--green);}
+.user-pill .av{width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;
+               display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;}
+.user-pill.show{display:flex;}
+.nb.logout{color:#e74c3c;font-size:12px;border:1.5px solid #ffd5d5;padding:6px 12px;border-radius:8px;}
+.nb.logout:hover{background:#fff0f0;}
+
+/* ── HERO ── */
+.hero{text-align:center;padding:80px 24px 56px;max-width:800px;margin:0 auto;}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--gl);color:var(--green);
+       padding:6px 16px;border-radius:100px;font-size:11px;font-weight:700;margin-bottom:22px;
+       border:1px solid rgba(26,122,74,.18);letter-spacing:.6px;text-transform:uppercase;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(30px,5vw,50px);
+         line-height:1.15;color:var(--text);margin-bottom:18px;}
+.hero h1 em{color:var(--green);font-style:normal;}
+.hero p{font-size:16px;color:var(--muted);line-height:1.75;margin-bottom:34px;}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-p{background:var(--green);color:#fff;border:none;padding:13px 30px;border-radius:10px;
+       font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;
+       transition:all .2s;box-shadow:0 4px 14px rgba(26,122,74,.25);}
+.btn-p:hover{background:#155c38;transform:translateY(-1px);}
+.btn-s{background:#fff;color:var(--green);border:1.5px solid var(--green);padding:13px 30px;
+       border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;
+       font-family:'DM Sans',sans-serif;transition:all .2s;}
+.btn-s:hover{background:var(--gl);}
+.stats{display:flex;justify-content:center;gap:44px;flex-wrap:wrap;margin:44px auto 0;max-width:560px;}
+.stat-num{font-family:'Playfair Display',serif;font-size:34px;font-weight:700;color:var(--green);}
+.stat-lbl{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-top:2px;}
+
+/* ── SECTION ── */
+.sec{max-width:960px;margin:0 auto;padding:0 24px 64px;}
+.sec-hd{display:flex;align-items:center;gap:14px;margin-bottom:26px;}
+.sec-ic{width:38px;height:38px;border-radius:10px;background:var(--green);color:#fff;
+        display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.sec-ti{font-family:'Playfair Display',serif;font-size:22px;color:var(--text);}
+.sec-su{font-size:12px;color:var(--muted);margin-top:2px;}
+.card{background:var(--card);border-radius:var(--r);border:1px solid var(--border);
+      padding:30px;box-shadow:var(--sh);}
+
+/* ── FORM ── */
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.g{display:flex;flex-direction:column;gap:5px;}
+.g.full{grid-column:1/-1;}
+label{font-size:12px;font-weight:700;color:var(--text);letter-spacing:.2px;}
+label .req{color:#e74c3c;margin-left:2px;}
+input,select{padding:10px 13px;border:1.5px solid var(--border);border-radius:9px;
+  font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);background:#fff;
+  transition:border .18s,box-shadow .18s;outline:none;width:100%;}
+input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(26,122,74,.1);}
+select{cursor:pointer;}
+.tr{display:flex;align-items:flex-end;gap:10px;}
+.tr .arr{font-size:17px;color:var(--green);flex-shrink:0;background:var(--gl);
+         width:34px;height:34px;border-radius:50%;display:flex;align-items:center;
+         justify-content:center;margin-bottom:1px;}
+.tr .g{flex:1;}
+.f-acts{display:flex;gap:10px;justify-content:flex-end;margin-top:22px;flex-wrap:wrap;}
+.btn-rst{background:#fff;color:var(--muted);border:1.5px solid var(--border);padding:10px 22px;
+         border-radius:9px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.btn-sub{background:var(--green);color:#fff;border:none;padding:10px 26px;border-radius:9px;
+         font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;
+         transition:all .2s;display:flex;align-items:center;gap:7px;
+         box-shadow:0 2px 10px rgba(26,122,74,.2);}
+.btn-sub:hover{background:#155c38;}
+
+/* ── AUTH GATE ── */
+.auth-gate{text-align:center;padding:56px 24px;}
+.auth-gate .ag-icon{font-size:52px;margin-bottom:18px;}
+.auth-gate h2{font-family:'Playfair Display',serif;font-size:24px;margin-bottom:10px;color:var(--text);}
+.auth-gate p{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:28px;}
+.auth-gate .ag-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+
+/* ── SEARCH ── */
+.sr{display:grid;gap:12px;margin-bottom:12px;align-items:flex-end;}
+.sr.r1{grid-template-columns:1fr 1fr 1fr;}
+.sr.r2{grid-template-columns:1fr 1fr auto;}
+.flb{font-size:11px;font-weight:700;color:var(--text);margin-bottom:4px;
+     display:block;letter-spacing:.2px;}
+.btn-srch{background:var(--green);color:#fff;border:none;padding:10px 20px;border-radius:9px;
+          font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;
+          white-space:nowrap;transition:all .2s;}
+.btn-srch:hover{background:#155c38;}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px;}
+.chip{padding:5px 13px;border-radius:100px;font-size:11px;font-weight:600;
+      border:1.5px solid var(--border);background:#fff;cursor:pointer;color:var(--muted);
+      transition:all .2s;font-family:'DM Sans',sans-serif;}
+.chip.active{background:var(--green);color:#fff;border-color:var(--green);}
+.chip:hover:not(.active){border-color:var(--green);color:var(--green);}
+
+/* ── EMPTY ── */
+.empty{text-align:center;padding:52px 20px;color:var(--muted);}
+.empty .ei{font-size:44px;margin-bottom:14px;opacity:.45;}
+.empty h3{font-size:17px;font-weight:600;margin-bottom:7px;color:var(--text);}
+.empty p{font-size:13px;line-height:1.6;}
+
+/* ── PROFILE CARDS ── */
+#res-wrap{display:none;}
+.pgrid{display:grid;gap:12px;}
+.pc{background:#fff;border-radius:12px;border:1px solid var(--border);
+    padding:16px 20px;display:flex;gap:13px;align-items:flex-start;
+    transition:all .2s;box-shadow:0 1px 6px rgba(26,122,74,.04);}
+.pc:hover{border-color:var(--green);box-shadow:0 4px 16px rgba(26,122,74,.11);}
+.pc.match{border-color:#c9932a;background:linear-gradient(135deg,#fffdf5,#fff);}
+.pc.match100{border-color:#1a7a4a !important;border-width:2px !important;background:linear-gradient(135deg,#edfaf4,#fff) !important;}
+.mbadge{background:linear-gradient(135deg,#c9932a,#e8a830);color:#fff;padding:3px 10px;
+        border-radius:100px;font-size:10px;font-weight:700;white-space:nowrap;
+        display:flex;align-items:center;gap:3px;}
+.mbadge.m100{background:linear-gradient(135deg,#1a7a4a,#2ecc71);}
+.pav{width:44px;height:44px;border-radius:11px;flex-shrink:0;
+     background:linear-gradient(135deg,var(--gl),#c8ead8);
+     display:flex;align-items:center;justify-content:center;
+     font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--green);}
+.pav.m{background:linear-gradient(135deg,#fef3cd,#fde8a0);color:#c9932a;}
+.pi{flex:1;min-width:0;}
+.pname{font-weight:700;font-size:14px;color:var(--text);margin-bottom:3px;}
+.prank{display:inline-block;padding:2px 9px;border-radius:100px;background:var(--gl);
+       color:var(--green);font-size:10px;font-weight:700;margin-bottom:7px;}
+.prank.m{background:#fef3cd;color:#c9932a;}
+.pdet{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--muted);margin-bottom:7px;}
+.ptrans{display:flex;align-items:center;gap:7px;padding:6px 11px;
+        background:var(--gl);border-radius:7px;font-size:11px;flex-wrap:wrap;}
+.ptrans .arr{color:var(--green);font-weight:800;}
+.ptrans .to{color:var(--green);font-weight:600;}
+
+.btn-del{background:none;border:1.5px solid #ffd5d5;color:#e74c3c;padding:4px 11px;
+         border-radius:7px;font-size:10px;font-weight:700;cursor:pointer;
+         font-family:'DM Sans',sans-serif;transition:all .2s;margin-top:7px;
+         display:inline-flex;align-items:center;gap:4px;}
+.btn-del:hover{background:#fff0f0;border-color:#e74c3c;}
+.btn-contact{background:var(--green);color:#fff;border:1.5px solid var(--green);
+             padding:7px 14px;border-radius:8px;font-size:12px;font-weight:600;
+             cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:8px;
+             transition:all .2s;width:100%;text-align:center;}
+.btn-contact:hover{background:#155c38;}
+.btn-contact.revealed{background:#fff;color:var(--green);font-size:11px;}
+.own-profile{border:2px solid var(--green) !important;}
+.own-tag{background:var(--green);color:#fff;font-size:9px;font-weight:700;
+         padding:2px 7px;border-radius:100px;margin-left:6px;vertical-align:middle;}
+.match-note{font-size:11px;color:#8b6914;background:#fef9e7;border:1px solid #fde68a;
+            border-radius:7px;padding:7px 10px;margin-top:6px;line-height:1.5;}
+.ptrans-label{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;
+              letter-spacing:.4px;margin-bottom:4px;}
+/* ── MODAL ── */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.38);backdrop-filter:blur(5px);
+    z-index:300;display:none;align-items:center;justify-content:center;padding:24px;}
+.ov.open{display:flex;}
+.mo{background:#fff;border-radius:16px;padding:34px;max-width:430px;width:100%;
+    box-shadow:0 20px 60px rgba(0,0,0,.16);animation:su .24s ease;}
+@keyframes su{from{transform:translateY(18px);opacity:0}to{transform:translateY(0);opacity:1}}
+.mo h2{font-family:'Playfair Display',serif;font-size:21px;color:var(--text);margin-bottom:7px;}
+.mo p{font-size:13px;color:var(--muted);margin-bottom:18px;line-height:1.6;}
+.mo-ic{width:48px;height:48px;border-radius:13px;background:var(--gl);
+       display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px;}
+.mo-acts{display:flex;gap:9px;justify-content:flex-end;margin-top:18px;}
+.btn-cc{background:#fff;color:var(--muted);border:1.5px solid var(--border);padding:9px 20px;
+        border-radius:9px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.btn-dn{background:#e74c3c;color:#fff;border:none;padding:9px 20px;border-radius:9px;
+        font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.btn-dn:hover{background:#c0392b;}
+/* tabs inside modal */
+.mo-tabs{display:flex;gap:0;margin-bottom:20px;border:1.5px solid var(--border);border-radius:9px;overflow:hidden;}
+.mo-tab{flex:1;background:none;border:none;padding:10px;font-family:'DM Sans',sans-serif;
+        font-size:13px;font-weight:600;cursor:pointer;color:var(--muted);transition:all .2s;}
+.mo-tab.active{background:var(--green);color:#fff;}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:26px;right:26px;z-index:400;background:var(--green);color:#fff;
+       padding:13px 20px;border-radius:10px;font-size:13px;font-weight:500;
+       box-shadow:0 8px 24px rgba(26,122,74,.3);display:none;align-items:center;gap:9px;max-width:340px;}
+.toast.err{background:#e74c3c;}
+.toast.show{display:flex;}
+
+.cfg{background:linear-gradient(135deg,#fff8e1,#fff3cd);border:1px solid #ffd54f;
+     border-radius:10px;padding:13px 18px;display:flex;align-items:center;gap:10px;
+     font-size:12px;color:#7d5a00;}
+.cfg button{margin-left:auto;background:none;border:none;cursor:pointer;font-size:15px;color:#7d5a00;}
+footer{text-align:center;padding:36px 24px;border-top:1px solid var(--border);
+       color:var(--muted);font-size:12px;background:rgba(255,255,255,.5);}
+
+/* ── TYPE BADGE ── */
+.type-tag{display:inline-block;padding:1px 7px;border-radius:4px;font-size:10px;font-weight:700;
+          margin-right:6px;vertical-align:middle;}
+.type-U{background:#dbeafe;color:#1d4ed8;}
+.type-E{background:#fef3cd;color:#c9932a;}
+.type-I{background:#f0fdf4;color:#166534;}
+.type-C{background:#fae8ff;color:#86198f;}
+
+@media(max-width:700px){
+  .fg{grid-template-columns:1fr;}.g.full{grid-column:1;}
+  .tr{flex-direction:column;align-items:stretch;}.tr .arr{margin:0 auto;}
+  .sr.r1,.sr.r2{grid-template-columns:1fr;}
+  nav{padding:0 14px;}.nav-links .nb:not(.cta):not(.logout){display:none;}
+  .hero{padding:44px 16px 36px;}.mo{padding:24px;}
+}
+</style>
+</head>
+<body>
+
+
+<nav>
+  <div class="logo">
+    <div class="logo-flag">
+      <span style="background:#006233"></span>
+      <span style="background:#006233"></span>
+      <span style="background:#fff"></span>
+    </div>
+    ÉchangeAcad
+  </div>
+  <div class="nav-links">
+    <button class="nb" onclick="goTo('hero')">Accueil</button>
+    <button class="nb" id="nav-inscription" onclick="goTo('inscription')">S'inscrire</button>
+    <button class="nb" id="nav-recherche" onclick="requireAuth()">Rechercher</button>
+    <button class="nb" onclick="goTo('contact')">Contact</button>
+    <!-- quand connecté -->
+    <div class="user-pill" id="userPill"><div class="av" id="userAv">?</div><span id="userName">—</span></div>
+    <button class="nb logout" id="btnLogout" style="display:none" onclick="logout()">Déconnexion</button>
+    <!-- quand déconnecté -->
+    <button class="nb" id="btnLogin" onclick="openAuth('login')">Se connecter</button>
+    <button class="nb cta" id="btnSignup" onclick="goTo('inscription')">+ Mon profil</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="hero">
+  <div class="badge">🇩🇿 Plateforme Nationale · Algérie</div>
+  <h1>Trouvez votre <em>partenaire</em><br/>d'échange académique</h1>
+  <p>Connectez les enseignants algériens qui souhaitent permuter entre universités<br/>
+     et établissements d'enseignement supérieur à travers tout le territoire national.</p>
+  <div class="hero-btns">
+    <button class="btn-p" onclick="goTo('inscription')">✦ S'inscrire maintenant</button>
+    <button class="btn-s" onclick="requireAuth()">🔍 Rechercher un profil</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="stat-num" id="statCount">—</div><div class="stat-lbl">Enseignants inscrits</div></div>
+    <div class="stat"><div class="stat-num" id="statMatches">—</div><div class="stat-lbl">Correspondances</div></div>
+    <div class="stat"><div class="stat-num">180+</div><div class="stat-lbl">Établissements</div></div>
+  </div>
+</div>
+
+<!-- INSCRIPTION -->
+<div class="sec" id="inscription">
+  <div class="sec-hd">
+    <div class="sec-ic">✦</div>
+    <div><div class="sec-ti">Créer votre profil</div>
+    <div class="sec-su">Renseignez vos informations — une inscription = un accès à la recherche</div></div>
+  </div>
+  <div class="card">
+    <form id="inscForm" onsubmit="submitForm(event)">
+      <div class="fg">
+        <div class="g"><label>Nom <span class="req">*</span></label>
+          <input type="text" id="nom" placeholder="Votre nom" required/></div>
+        <div class="g"><label>Prénom <span class="req">*</span></label>
+          <input type="text" id="prenom" placeholder="Votre prénom" required/></div>
+        <div class="g"><label>Email <span class="req">*</span></label>
+          <input type="email" id="email" placeholder="votre@email.dz" required/></div>
+        <div class="g"><label>Mot de passe <span class="req">*</span></label>
+          <input type="password" id="password" placeholder="Min. 6 caractères" required minlength="6"/>
+          <a href="#" id="forgotLink" style="font-size:11px;color:var(--green);margin-top:2px;display:inline-block;">Mot de passe oublié ?</a>
+        </div>
+        <div class="g"><label>Année de recrutement <span class="req">*</span></label>
+          <select id="annee" required><option value="">— Sélectionner —</option></select></div>
+        <div class="g"><label>Rang académique <span class="req">*</span></label>
+          <select id="rang" required>
+            <option value="">— Sélectionner —</option>
+            <option>Professeur</option>
+            <option>Maître de Conférences A (MCA)</option>
+            <option>Maître de Conférences B (MCB)</option>
+            <option>Maître Assistant A (MAA)</option>
+            <option>Maître Assistant B (MAB)</option>
+            <option>Assistant</option>
+            <option>Attaché de Recherche</option>
+            <option>Chargé de Recherche</option>
+            <option>Directeur de Recherche</option>
+          </select></div>
+        <div class="g full"><label>Spécialité <span class="req">*</span></label>
+          <select id="specialite" required><option value="">— Sélectionner la spécialité —</option></select></div>
+        <div class="g full"><label>Mutation souhaitée <span class="req">*</span></label>
+          <div class="tr">
+            <div class="g" style="margin:0">
+              <select id="univActuelle" required><option value="">— Établissement actuel —</option></select></div>
+            <div class="arr">⟶</div>
+            <div class="g" style="margin:0">
+              <select id="univSouhaitee" required><option value="">— Établissement souhaité —</option></select></div>
+          </div>
+        </div>
+      </div>
+      <div class="f-acts">
+        <button type="button" class="btn-rst" onclick="document.getElementById('inscForm').reset();showToast('Formulaire réinitialisé')">↺ Réinitialiser</button>
+        <button type="submit" class="btn-sub">⟶ Enregistrer mon profil</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- RECHERCHE (protégée) -->
+<div class="sec" id="recherche">
+  <div class="sec-hd">
+    <div class="sec-ic">🔍</div>
+    <div><div class="sec-ti">Rechercher &amp; Correspondances</div>
+    <div class="sec-su" id="rechSub">Connexion requise pour accéder aux profils</div></div>
+  </div>
+  <div class="card">
+
+    <!-- AUTH GATE — visible si non connecté -->
+    <div class="auth-gate" id="authGate">
+      <div class="ag-icon">🔒</div>
+      <h2>Accès réservé aux membres</h2>
+      <p>Vous devez être inscrit et connecté pour consulter les profils<br/>
+         et trouver des correspondances de permutation.</p>
+      <div class="ag-btns">
+        <button class="btn-p" onclick="openAuth('login')">Se connecter</button>
+        <button class="btn-s" onclick="goTo('inscription')">Créer un compte</button>
+      </div>
+    </div>
+
+    <!-- SEARCH PANEL — visible si connecté -->
+    <div id="searchPanel" style="display:none">
+      <div class="sr r1">
+        <div><span class="flb">Nom / Prénom</span>
+          <input type="text" id="searchText" placeholder="Rechercher..."/></div>
+        <div><span class="flb">Rang académique</span>
+          <select id="filterRang">
+            <option value="">Tous les rangs</option>
+            <option>Professeur</option>
+            <option>Maître de Conférences A (MCA)</option>
+            <option>Maître de Conférences B (MCB)</option>
+            <option>Maître Assistant A (MAA)</option>
+            <option>Maître Assistant B (MAB)</option>
+            <option>Assistant</option>
+          </select></div>
+        <div><span class="flb">Spécialité</span>
+          <select id="filterSpec"><option value="">Toutes les spécialités</option></select></div>
+      </div>
+      <div class="sr r2">
+        <div><span class="flb">Établissement actuel</span>
+          <select id="filterUnivA"><option value="">Tous les établissements</option></select></div>
+        <div><span class="flb">Établissement souhaité</span>
+          <select id="filterUnivS"><option value="">Tous les établissements</option></select></div>
+        <button class="btn-srch" onclick="doSearch()">🔍 Rechercher</button>
+      </div>
+      <div class="chips">
+        <button class="chip active" onclick="setFilter('all',this)">Tous les profils</button>
+        <button class="chip" onclick="setFilter('match',this)">⚡ Correspondances mutuelles</button>
+        <button class="chip" onclick="setFilter('recent',this)">🕐 Récents (30j)</button>
+      </div>
+      <div class="empty" id="emptyState">
+        <div class="ei">🔍</div>
+        <h3>Lancez une recherche</h3>
+        <p>Utilisez les filtres ci-dessus pour trouver des correspondances de permutation.</p>
+      </div>
+      <div id="res-wrap">
+        <div id="res-count" style="font-size:12px;color:var(--muted);margin-bottom:12px;"></div>
+        <div class="pgrid" id="pgrid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT ADMIN -->
+<div class="sec" id="contact" style="padding-bottom:40px">
+  <div class="sec-hd">
+    <div class="sec-ic">✉️</div>
+    <div>
+      <div class="sec-ti">Contacter l'administrateur</div>
+      <div class="sec-su">Signaler un problème · Demande de suppression · Assistance</div>
+    </div>
+  </div>
+  <div class="card" style="max-width:520px">
+    <p style="font-size:13px;color:var(--muted);margin-bottom:18px;line-height:1.7">
+      Pour toute question concernant la plateforme, signalement d'un profil incorrect,
+      ou demande de suppression de compte, contactez l'administrateur :
+    </p>
+    <div style="display:flex;align-items:center;gap:12px;background:var(--gl);
+                border-radius:10px;padding:14px 18px;border:1px solid var(--border)">
+      <span style="font-size:20px">📧</span>
+      <div>
+        <div style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;
+                    letter-spacing:.5px;margin-bottom:3px">Email administrateur</div>
+        <!-- Email obfusqué : assemblé en JS pour éviter les bots spam -->
+        <span id="adminEmailDisplay"
+              style="font-size:14px;font-weight:600;color:var(--green);cursor:pointer"
+              onclick="revealAdminEmail(this)"
+              title="Cliquer pour afficher l'email">
+          [Cliquer pour afficher]
+        </span>
+      </div>
+    </div>
+    <p style="font-size:11px;color:var(--muted);margin-top:12px">
+      ⏱ Délai de réponse habituel : 24 à 48 heures ouvrables.
+    </p>
+  </div>
+</div>
+
+<footer>
+  <p><strong>ÉchangeAcad</strong> · Plateforme Nationale de Permutation Universitaire · Algérie 🇩🇿</p>
+  <p style="margin-top:5px">Connectez les enseignants à travers tout le territoire national</p>
+</footer>
+
+<!-- MODAL AUTH (Login / Register tabs) -->
+<div class="ov" id="authModal">
+  <div class="mo" style="max-width:400px">
+    <div class="mo-tabs">
+      <button class="mo-tab active" id="tabLogin" onclick="switchTab('login')">Se connecter</button>
+      <button class="mo-tab" id="tabReg" onclick="switchTab('register')">S'inscrire</button>
+    </div>
+    <!-- Login -->
+    <div id="panelLogin">
+      <div class="mo-ic">🔑</div>
+      <h2>Connexion</h2>
+      <p>Accédez à votre profil et à la recherche de correspondances.</p>
+      <div class="g"><label>Email</label><input type="email" id="liEmail" placeholder="votre@email.dz"/></div>
+      <div class="g" style="margin-top:10px"><label>Mot de passe</label><input type="password" id="liPwd" placeholder="Mot de passe"/></div>
+      <div style="text-align:right;margin-top:6px"><a href="#" style="font-size:11px;color:var(--green)" onclick="event.preventDefault();closeModal('authModal');openForgotModal()">Mot de passe oublié ?</a></div>
+      <div class="mo-acts">
+        <button class="btn-cc" onclick="closeModal('authModal')">Annuler</button>
+        <button class="btn-sub" onclick="doLogin()">Connexion →</button>
+      </div>
+    </div>
+    <!-- Quick register in modal -->
+    <div id="panelReg" style="display:none">
+      <div class="mo-ic">✦</div>
+      <h2>Inscription rapide</h2>
+      <p>Ou remplissez le formulaire complet ci-dessous pour un profil complet.</p>
+      <div class="g"><label>Email</label><input type="email" id="riEmail" placeholder="votre@email.dz"/></div>
+      <div class="g" style="margin-top:10px"><label>Mot de passe</label><input type="password" id="riPwd" placeholder="Min. 6 caractères"/></div>
+      <div class="mo-acts">
+        <button class="btn-cc" onclick="closeModal('authModal')">Annuler</button>
+        <button class="btn-sub" onclick="doQuickRegister()">Créer le compte →</button>
+      </div>
+      <div style="margin-top:14px;text-align:center;font-size:12px;color:var(--muted)">
+        Pour un <strong>profil complet</strong>, utilisez le formulaire principal ↑
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL SUPPRIMER -->
+<div class="ov" id="deleteModal">
+  <div class="mo">
+    <div class="mo-ic">🗑️</div>
+    <h2>Supprimer le profil</h2>
+    <p>Confirmez votre identité pour supprimer définitivement votre profil de la base nationale.</p>
+    <div class="g"><label>Email</label><input type="email" id="delEmail" placeholder="votre@email.dz"/></div>
+    <div class="g" style="margin-top:10px"><label>Mot de passe</label><input type="password" id="delPwd" placeholder="Votre mot de passe"/></div>
+    <div class="mo-acts">
+      <button class="btn-cc" onclick="closeModal('deleteModal')">Annuler</button>
+      <button class="btn-dn" onclick="confirmDelete()">🗑️ Supprimer définitivement</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL MOT DE PASSE OUBLIÉ -->
+<div class="ov" id="forgotModal">
+  <div class="mo">
+    <div class="mo-ic">🔑</div>
+    <h2>Récupérer mon mot de passe</h2>
+    <p>Entrez votre email. Un lien de réinitialisation vous sera envoyé.</p>
+    <div class="g"><label>Adresse email</label><input type="email" id="fgtEmail" placeholder="votre@email.dz"/></div>
+    <div class="mo-acts">
+      <button class="btn-cc" onclick="closeModal('forgotModal')">Annuler</button>
+      <button class="btn-sub" onclick="sendReset()">📧 Envoyer le lien</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     SCRIPT — SUPABASE (Firebase entièrement remplacé)
+     Fix menus déroulants : fill() appelé directement après import,
+     pas dans DOMContentLoaded (qui ne fonctionne pas avec type=module)
+════════════════════════════════════════════════════════════════ -->
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+/* ══════════════════════════════════════
+   🔧 REMPLACEZ CES 2 LIGNES
+   Valeurs dans : supabase.com → Settings → API
+══════════════════════════════════════ */
+const SUPABASE_URL  = 'https://cjcxlkljnmszldvpfsmc.supabase.co';
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNqY3hsa2xqbm1zemxkdnBmc21jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMzNTQ5NzUsImV4cCI6MjA4ODkzMDk3NX0.WpcObWGTLCekUVH-F-xdise3cROlb1rR9IkVd_lmNKg';
+
+const sb = createClient(SUPABASE_URL, SUPABASE_ANON);
+
+/* ════════════════════════════════════════════════════════
+   DONNÉES (inchangées par rapport à l'original)
+════════════════════════════════════════════════════════ */
+const ANNEES = [];
+for (let y = 2026; y >= 1980; y--) ANNEES.push(String(y));
+
+const SPECIALITES = [
+  "Mathématiques","Mathématiques appliquées","Statistiques","Recherche opérationnelle",
+  "Informatique","Informatique théorique","Systèmes d'information","Génie logiciel",
+  "Réseaux et télécommunications","Intelligence artificielle","Sécurité informatique",
+  "Physique","Physique théorique","Physique des matériaux","Physique des semi-conducteurs",
+  "Physique nucléaire","Physique des hautes énergies","Physique computationnelle",
+  "Chimie","Chimie organique","Chimie inorganique","Chimie analytique","Chimie physique",
+  "Chimie des polymères","Chimie des matériaux","Biochimie","Chimie industrielle",
+  "Sciences de la matière","Électronique","Électrotechnique","Automatique","Robotique",
+  "Génie électrique","Génie mécanique","Mécanique des fluides","Mécanique des solides",
+  "Thermodynamique","Énergétique","Génie des procédés","Génie industriel",
+  "Génie civil","Structures","Hydraulique","Géotechnique","Matériaux de construction",
+  "Architecture","Urbanisme","Aménagement du territoire","Géographie","Cartographie","Télédétection",
+  "Géologie","Géophysique","Hydrogéologie","Sciences de la terre",
+  "Sciences de l'environnement","Écologie","Biologie","Biologie cellulaire",
+  "Biologie moléculaire","Génétique","Microbiologie","Virologie","Immunologie",
+  "Botanique","Zoologie","Physiologie animale","Physiologie végétale","Biotechnologies",
+  "Sciences agronomiques","Agronomie","Phytopathologie","Sciences du sol",
+  "Hydraulique agricole","Zootechnie","Médecine vétérinaire","Sciences forestières",
+  "Sciences alimentaires","Technologie alimentaire","Nutrition","Génie alimentaire",
+  "Médecine","Pharmacie","Chirurgie dentaire","Chirurgie","Médecine interne",
+  "Pédiatrie","Gynécologie-obstétrique","Cardiologie","Neurologie","Psychiatrie",
+  "Ophtalmologie","ORL","Dermatologie","Oncologie","Radiologie","Anesthésiologie",
+  "Épidémiologie","Santé publique","Médecine du travail","Biologie médicale",
+  "Sciences infirmières","Kinésithérapie","Orthophonie",
+  "Psychologie","Psychologie clinique","Psychologie cognitive","Psychologie sociale",
+  "Sciences de l'éducation","Sciences sociales","Sociologie","Anthropologie",
+  "Démographie","Ethnologie","Sciences politiques","Relations internationales",
+  "Sciences de l'information et de la communication","Journalisme",
+  "Sciences de gestion","Management","Gestion des entreprises","Marketing",
+  "Comptabilité","Finance","Économie","Économie quantitative","Économie internationale",
+  "Économétrie","Commerce","Logistique","Ressources humaines",
+  "Droit","Droit privé","Droit public","Droit pénal","Droit civil","Droit commercial",
+  "Droit international","Droit administratif","Droit constitutionnel","Droit fiscal",
+  "Sciences juridiques","Droit islamique","Droit de la famille",
+  "Langue et littérature arabes","Littérature arabe","Linguistique arabe",
+  "Langue et littérature françaises","Linguistique française",
+  "Langue et littérature anglaises","Linguistique anglaise","Traduction","Traductologie",
+  "Langue espagnole","Langue allemande","Langue italienne","Langue amazighe",
+  "Linguistique générale","Sciences du langage","Didactique des langues",
+  "Lettres et civilisation islamiques","Philosophie","Logique","Éthique",
+  "Sciences islamiques","Coran et sciences coraniques","Hadith","Fiqh",
+  "Théologie islamique (Aqida)","Histoire islamique","Civilisation islamique",
+  "Jurisprudence comparée","Économie islamique",
+  "Histoire","Histoire ancienne","Histoire médiévale","Histoire moderne",
+  "Histoire contemporaine","Histoire de l'Algérie","Archéologie","Patrimoine","Muséologie",
+  "Arts plastiques","Arts graphiques","Design","Musique","Arts dramatiques","Cinéma",
+  "Éducation artistique","Éducation physique et sportive","Sciences du sport",
+  "Entraînement sportif","Management du sport",
+  "Sciences de la bibliothèque et de la documentation","Archivistique",
+  "Tourisme","Hôtellerie","Management du tourisme",
+].sort((a, b) => a.localeCompare(b, 'fr'));
+
+const ETABS = [
+  {l:"Université d'Alger 1 — Benyoucef Benkhedda",t:"U"},
+  {l:"Université d'Alger 2 — Abou El Kacem Saâdallah",t:"U"},
+  {l:"Université d'Alger 3 — Hassiba Benbouali (Chéraga)",t:"U"},
+  {l:"Université des Sciences et de la Technologie Houari Boumediene (USTHB) — Alger",t:"U"},
+  {l:"Université Saad Dahlab — Blida 1",t:"U"},
+  {l:"Université Ali Lounici — Blida 2",t:"U"},
+  {l:"Université Hassiba Benbouali — Chlef",t:"U"},
+  {l:"Université Akli Mohand Oulhadj — Bouira",t:"U"},
+  {l:"Université Yahia Fares — Médéa",t:"U"},
+  {l:"Université Djillali Bounaama — Khemis Miliana",t:"U"},
+  {l:"Université Mouloud Mammeri — Tizi Ouzou",t:"U"},
+  {l:"Université Abderrahmane Mira — Béjaïa",t:"U"},
+  {l:"Université Mohamed Boudiaf — M'sila",t:"U"},
+  {l:"Université Ferhat Abbas — Sétif 1",t:"U"},
+  {l:"Université Mohamed El Bachir El Ibrahimi — Bordj Bou Arreridj",t:"U"},
+  {l:"Université 8 Mai 1945 — Guelma",t:"U"},
+  {l:"Université Frères Mentouri Constantine 1",t:"U"},
+  {l:"Université Abdelhamid Mehri — Constantine 2",t:"U"},
+  {l:"Université Salah Boubnider — Constantine 3",t:"U"},
+  {l:"Université Larbi Ben M'hidi — Oum El Bouaghi",t:"U"},
+  {l:"Université Badji Mokhtar — Annaba",t:"U"},
+  {l:"Université Chadli Bendjedid — El Tarf",t:"U"},
+  {l:"Université Mohamed Chérif Messaadia — Souk Ahras",t:"U"},
+  {l:"Université Larbi Tebessi — Tébessa",t:"U"},
+  {l:"Université Abbas Laghrour — Khenchela",t:"U"},
+  {l:"Université Mohamed Seddik Ben Yahia — Jijel",t:"U"},
+  {l:"Université 20 Août 1955 — Skikda",t:"U"},
+  {l:"Université Oran 1 — Ahmed Ben Bella",t:"U"},
+  {l:"Université Oran 2 — Mohamed Ben Ahmed",t:"U"},
+  {l:"Université des Sciences et de la Technologie d'Oran (USTO-MB)",t:"U"},
+  {l:"Université Abou Bekr Belkaid — Tlemcen",t:"U"},
+  {l:"Université Djillali Liabes — Sidi Bel Abbès",t:"U"},
+  {l:"Université Ibn Khaldoun — Tiaret",t:"U"},
+  {l:"Université Mustapha Stambouli — Mascara",t:"U"},
+  {l:"Université Abdelhamid Ibn Badis — Mostaganem",t:"U"},
+  {l:"Université Dr Tahar Moulay — Saïda",t:"U"},
+  {l:"Université de Relizane",t:"U"},
+  {l:"Université de Aïn Témouchent",t:"U"},
+  {l:"Université Kasdi Merbah — Ouargla",t:"U"},
+  {l:"Université Mohamed Khider — Biskra",t:"U"},
+  {l:"Université Echahid Hamma Lakhdar — El-Oued",t:"U"},
+  {l:"Université Amar Telidji — Laghouat",t:"U"},
+  {l:"Université Ziane Achour — Djelfa",t:"U"},
+  {l:"Université Ahmed Draia — Adrar",t:"U"},
+  {l:"Université de Ghardaïa",t:"U"},
+  {l:"Université Tahri Mohamed — Béchar",t:"U"},
+  {l:"Centre Universitaire de Tamanrasset",t:"C"},
+  {l:"Centre Universitaire de Tissemsilt",t:"C"},
+  {l:"Centre Universitaire d'El Bayadh",t:"C"},
+  {l:"Centre Universitaire de Tindouf",t:"C"},
+  {l:"Centre Universitaire d'Illizi",t:"C"},
+  {l:"Centre Universitaire de In Salah",t:"C"},
+  {l:"Centre Universitaire de In Guezzam",t:"C"},
+  {l:"Centre Universitaire de Mila",t:"C"},
+  {l:"Centre Universitaire Salhi Ahmed — Naâma",t:"C"},
+  {l:"Centre Universitaire de Bordj Badji Mokhtar",t:"C"},
+  {l:"École Nationale Polytechnique (ENP) — Alger",t:"E"},
+  {l:"École Nationale Polytechnique — Constantine",t:"E"},
+  {l:"École Nationale Polytechnique — Oran",t:"E"},
+  {l:"École Nationale Supérieure d'Informatique (ESI) — Alger",t:"E"},
+  {l:"École Nationale Supérieure d'Hydraulique (ENSH) — Blida",t:"E"},
+  {l:"École Nationale Supérieure des Travaux Publics (ENSTP) — Alger",t:"E"},
+  {l:"École Nationale Supérieure des Mines et de la Métallurgie (ENSMM) — Annaba",t:"E"},
+  {l:"École Nationale Supérieure de Technologie (ENST) — Alger",t:"E"},
+  {l:"École Nationale Supérieure des Sciences de la Mer (ENSSMAL) — Alger",t:"E"},
+  {l:"École Nationale Supérieure d'Agronomie (ENSA) — Alger",t:"E"},
+  {l:"École Nationale Supérieure Vétérinaire (ENSV) — Alger",t:"E"},
+  {l:"École Nationale Supérieure de Statistique et d'Économie Appliquée (ENSSEA) — Alger",t:"E"},
+  {l:"École Nationale Supérieure de Management (ENSM) — Alger",t:"E"},
+  {l:"École Nationale Supérieure des Sciences Politiques (ENSSP) — Alger",t:"E"},
+  {l:"École Nationale Supérieure de Journalisme et des Sciences de l'Information (ENSJSI) — Alger",t:"E"},
+  {l:"École Supérieure en Sciences Appliquées (ESSA) — Tlemcen",t:"E"},
+  {l:"École Supérieure de Commerce (ESC) — Alger",t:"E"},
+  {l:"École Supérieure d'Économie d'Oran (ESECO)",t:"E"},
+  {l:"École Supérieure d'Économie de Constantine",t:"E"},
+  {l:"École Supérieure de Comptabilité et de Finances (ESCF) — Alger",t:"E"},
+  {l:"École Supérieure de Banque (ESB) — Alger",t:"E"},
+  {l:"École Supérieure des Arts et Métiers (ESAM) — Alger",t:"E"},
+  {l:"École Supérieure des Beaux-Arts d'Alger (ESBA)",t:"E"},
+  {l:"École Supérieure d'Architecture d'Alger (ESA)",t:"E"},
+  {l:"Institut National de Formation Supérieure des Maîtres (INFSM) — Alger",t:"I"},
+  {l:"Institut National de Santé Publique (INSP) — Alger",t:"I"},
+  {l:"Institut National de Criminologie et de Criminalistique (INCC) — Alger",t:"I"},
+  {l:"Institut National de la Magistrature (INM) — Alger",t:"I"},
+  {l:"Institut National d'Études de Stratégie Globale (INESG) — Alger",t:"I"},
+  {l:"Institut National des Sciences de Gestion (INSG)",t:"I"},
+  {l:"École Nationale d'Administration (ENA) — Alger",t:"E"},
+].sort((a, b) => a.l.localeCompare(b.l, 'fr'));
+
+const TYPE_LABELS = {
+  "U": "Université",
+  "E": "École Supérieure / École Nationale",
+  "I": "Institut National",
+  "C": "Centre Universitaire"
+};
+const TYPE_CSS = { "U": "type-U", "E": "type-E", "I": "type-I", "C": "type-C" };
+
+/* ════════════════════════════════════════════════════════
+   FILL SELECTS
+   ⚡ FIX MENUS VIDES : on utilise requestAnimationFrame
+   au lieu de DOMContentLoaded — garantit que le DOM
+   est prêt même avec type="module"
+════════════════════════════════════════════════════════ */
+function fill(id, items, grouped = false) {
+  const s = document.getElementById(id);
+  if (!s) return;
+  if (grouped) {
+    const groups = { "U": [], "E": [], "I": [], "C": [] };
+    items.forEach(e => groups[e.t].push(e.l));
+    Object.entries(groups).forEach(([t, arr]) => {
+      if (!arr.length) return;
+      const og = document.createElement('optgroup');
+      og.label = TYPE_LABELS[t];
+      arr.forEach(v => {
+        const o = document.createElement('option');
+        o.value = o.textContent = v;
+        og.appendChild(o);
+      });
+      s.appendChild(og);
+    });
+  } else {
+    items.forEach(v => {
+      const o = document.createElement('option');
+      o.value = o.textContent = v;
+      s.appendChild(o);
+    });
+  }
+}
+
+// ⚡ FIX : requestAnimationFrame attend que le DOM soit peint
+function initSelects() {
+  fill('annee', ANNEES);
+  fill('specialite', SPECIALITES);
+  fill('univActuelle', ETABS, true);
+  fill('univSouhaitee', ETABS, true);
+  fill('filterSpec', SPECIALITES);
+  fill('filterUnivA', ETABS, true);
+  fill('filterUnivS', ETABS, true);
+
+  const fl = document.getElementById('forgotLink');
+  if (fl) fl.onclick = e => { e.preventDefault(); openForgotModal(); };
+
+  document.querySelectorAll('.ov').forEach(o =>
+    o.addEventListener('click', e => { if (e.target === o) o.classList.remove('open'); })
+  );
+}
+
+// Lance dès que le module est prêt
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initSelects);
+} else {
+  initSelects(); // DOM déjà prêt
+}
+
+/* ════════════════════════════════════════════════════════
+   ÉTAT GLOBAL
+════════════════════════════════════════════════════════ */
+let allProfiles = [], currentFilter = 'all', deleteTargetId = null, currentUser = null;
+
+/* ════════════════════════════════════════════════════════
+   AUTH — SESSION SUPABASE
+════════════════════════════════════════════════════════ */
+// Lance les stats immédiatement au chargement (sans attendre auth)
+loadStats();
+
+sb.auth.onAuthStateChange((_event, session) => {
+  currentUser = session?.user ?? null;
+  updateAuthUI(currentUser);
+  loadStats();
+});
+
+(async () => {
+  const { data: { session } } = await sb.auth.getSession();
+  currentUser = session?.user ?? null;
+  updateAuthUI(currentUser);
+  loadStats();
+})();
+
+function updateAuthUI(user) {
+  const pill       = document.getElementById('userPill');
+  const btnLogin   = document.getElementById('btnLogin');
+  const btnSignup  = document.getElementById('btnSignup');
+  const btnLogout  = document.getElementById('btnLogout');
+  const authGate   = document.getElementById('authGate');
+  const searchPanel= document.getElementById('searchPanel');
+  const rechSub    = document.getElementById('rechSub');
+
+  if (user) {
+    pill.classList.add('show');
+    const name = user.user_metadata?.nom || user.email?.split('@')[0] || 'Membre';
+    document.getElementById('userAv').textContent   = name[0].toUpperCase();
+    document.getElementById('userName').textContent = name;
+    if (btnLogin)  btnLogin.style.display  = 'none';
+    if (btnSignup) btnSignup.style.display = 'none';
+    if (btnLogout) btnLogout.style.display = 'block';
+    if (authGate)  authGate.style.display  = 'none';
+    if (searchPanel) searchPanel.style.display = 'block';
+    if (rechSub) rechSub.textContent = 'Trouvez votre partenaire de permutation';
+    // ── Connecté : masquer le formulaire d'inscription, garder seulement la recherche
+    const secInscription = document.getElementById('inscription');
+    if (secInscription) secInscription.style.display = 'none';
+    const navInscription = document.getElementById('nav-inscription');
+    if (navInscription) navInscription.style.display = 'none';
+    // Scroll auto vers la recherche
+    setTimeout(() => goTo('recherche'), 200);
+  } else {
+    pill.classList.remove('show');
+    if (btnLogin)  btnLogin.style.display  = 'block';
+    if (btnSignup) btnSignup.style.display = 'block';
+    if (btnLogout) btnLogout.style.display = 'none';
+    if (authGate)  authGate.style.display  = 'block';
+    if (searchPanel) searchPanel.style.display = 'none';
+    if (rechSub) rechSub.textContent = 'Connexion requise pour accéder aux profils';
+    // Déconnecté : re-afficher le formulaire d'inscription
+    const secInscription = document.getElementById('inscription');
+    if (secInscription) secInscription.style.display = 'block';
+    const navInscription = document.getElementById('nav-inscription');
+    if (navInscription) navInscription.style.display = 'block';
+  }
+}
+
+/* ════════════════════════════════════════════════════════
+   STATS
+════════════════════════════════════════════════════════ */
+async function loadStats() {
+  try {
+    // Stats visibles SANS connexion — lecture publique (RLS policy "lecture_publique")
+    const { count, error: e1 } = await sb
+      .from('enseignants')
+      .select('*', { count: 'exact', head: true });
+    if (e1) console.error('loadStats count:', e1.message);
+    if (count !== null)
+      document.getElementById('statCount').textContent = count;
+    else
+      document.getElementById('statCount').textContent = '0';
+
+    const { data: p, error: e2 } = await sb
+      .from('enseignants')
+      .select('univActuelle, univSouhaitee, email');
+    if (e2) console.error('loadStats data:', e2.message);
+    if (p && p.length) {
+      const m = p.filter(a =>
+        p.some(b =>
+          b.univActuelle  === a.univSouhaitee &&
+          b.univSouhaitee === a.univActuelle  &&
+          b.email !== a.email
+        )
+      ).length;
+      document.getElementById('statMatches').textContent = Math.floor(m / 2);
+    } else {
+      document.getElementById('statMatches').textContent = '0';
+    }
+  } catch(err) {
+    console.error('loadStats exception:', err);
+    document.getElementById('statCount').textContent = '—';
+    document.getElementById('statMatches').textContent = '—';
+  }
+}
+
+/* ════════════════════════════════════════════════════════
+   MODALS AUTH
+════════════════════════════════════════════════════════ */
+window.openAuth = mode => {
+  switchTab(mode);
+  document.getElementById('authModal').classList.add('open');
+};
+window.switchTab = tab => {
+  document.getElementById('panelLogin').style.display = tab === 'login'    ? 'block' : 'none';
+  document.getElementById('panelReg').style.display   = tab === 'register' ? 'block' : 'none';
+  document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+  document.getElementById('tabReg').classList.toggle('active',   tab === 'register');
+};
+window.requireAuth = () => {
+  if (currentUser) goTo('recherche');
+  else openAuth('login');
+};
+
+/* LOGIN */
+window.doLogin = async () => {
+  const email = document.getElementById('liEmail').value.trim();
+  const pwd   = document.getElementById('liPwd').value;
+  if (!email || !pwd) { showToast('Remplissez email et mot de passe.', true); return; }
+
+  const { error } = await sb.auth.signInWithPassword({ email, password: pwd });
+  if (error) {
+    const msgs = {
+      'Invalid login credentials': 'Identifiants incorrects.',
+      'Email not confirmed':       'Confirmez votre email d\'abord.',
+      'Too many requests':         'Trop de tentatives, patientez.',
+    };
+    showToast(msgs[error.message] || error.message, true);
+    return;
+  }
+  closeModal('authModal');
+  showToast('✓ Connexion réussie !');
+  goTo('recherche');
+};
+
+/* QUICK REGISTER depuis modal */
+window.doQuickRegister = async () => {
+  const email = document.getElementById('riEmail').value.trim();
+  const pwd   = document.getElementById('riPwd').value;
+  if (!email || !pwd) { showToast('Remplissez email et mot de passe.', true); return; }
+
+  const { error } = await sb.auth.signUp({ email, password: pwd });
+  if (error) {
+    const msgs = {
+      'User already registered':                   'Email déjà utilisé.',
+      'Password should be at least 6 characters':  'Mot de passe trop court.',
+    };
+    showToast(msgs[error.message] || error.message, true);
+    return;
+  }
+  closeModal('authModal');
+  showToast('✓ Compte créé ! Vérifiez votre email puis complétez votre profil.');
+  goTo('inscription');
+};
+
+/* LOGOUT */
+window.logout = async () => {
+  await sb.auth.signOut();
+  showToast('Vous êtes déconnecté(e).');
+};
+
+/* ════════════════════════════════════════════════════════
+   FORMULAIRE INSCRIPTION
+════════════════════════════════════════════════════════ */
+window.submitForm = async e => {
+  e.preventDefault();
+  const email = document.getElementById('email').value.trim();
+  const pwd   = document.getElementById('password').value;
+
+  const profileData = {
+    nom:           document.getElementById('nom').value.trim(),
+    prenom:        document.getElementById('prenom').value.trim(),
+    email,
+    annee:         document.getElementById('annee').value,
+    rang:          document.getElementById('rang').value,
+    specialite:    document.getElementById('specialite').value,
+    univActuelle:  document.getElementById('univActuelle').value,
+    univSouhaitee: document.getElementById('univSouhaitee').value,
+  };
+
+  if (!profileData.specialite || !profileData.univActuelle || !profileData.univSouhaitee) {
+    showToast('Remplissez tous les champs obligatoires.', true); return;
+  }
+
+  const btn = document.querySelector('#inscForm .btn-sub');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ Enregistrement…'; }
+
+  try {
+    // 1) Créer compte Supabase Auth
+    const { data: authData, error: authErr } = await sb.auth.signUp({
+      email, password: pwd,
+      options: { data: { nom: profileData.nom, prenom: profileData.prenom } }
+    });
+    if (authErr) throw authErr;
+
+    // 2) Insérer profil en base
+    const { error: dbErr } = await sb
+      .from('enseignants')
+      .insert([{ ...profileData, uid: authData.user?.id }]);
+    if (dbErr) throw dbErr;
+
+    showToast('✓ Profil enregistré ! Vérifiez votre email pour confirmer.');
+    document.getElementById('inscForm').reset();
+    loadStats();
+    setTimeout(() => goTo('recherche'), 1400);
+
+  } catch (err) {
+    const msgs = {
+      'User already registered':                   'Email déjà enregistré.',
+      'Password should be at least 6 characters':  'Mot de passe trop faible.',
+      'Unable to validate email address: invalid format': 'Email invalide.',
+    };
+    showToast(msgs[err.message] || err.message, true);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '⟶ Enregistrer mon profil'; }
+  }
+};
+
+/* ════════════════════════════════════════════════════════
+   RECHERCHE
+════════════════════════════════════════════════════════ */
+window.doSearch = async () => {
+  if (!currentUser) { showToast('Connectez-vous pour rechercher.', true); openAuth('login'); return; }
+
+  const text  = document.getElementById('searchText').value.toLowerCase().trim();
+  const rang  = document.getElementById('filterRang').value;
+  const spec  = document.getElementById('filterSpec').value;
+  const univA = document.getElementById('filterUnivA').value;
+  const univS = document.getElementById('filterUnivS').value;
+
+  let q = sb.from('enseignants').select('*');
+  if (rang)  q = q.eq('rang', rang);
+  if (spec)  q = q.eq('specialite', spec);
+  if (univA) q = q.eq('univActuelle', univA);
+  if (univS) q = q.eq('univSouhaitee', univS);
+
+  const { data, error } = await q;
+  if (error) { showToast('Erreur : ' + error.message, true); return; }
+  allProfiles = data || [];
+
+  let list = allProfiles;
+  if (text) {
+    list = list.filter(p => {
+      const h = `${p.nom} ${p.prenom} ${p.specialite} ${p.univActuelle} ${p.univSouhaitee}`.toLowerCase();
+      return h.includes(text);
+    });
+  }
+  if (currentFilter === 'match')
+    list = list.filter(p =>
+      allProfiles.some(q =>
+        q.univActuelle === p.univSouhaitee &&
+        q.univSouhaitee === p.univActuelle &&
+        q.email !== p.email
+      )
+    );
+  if (currentFilter === 'recent') {
+    const lim = new Date(Date.now() - 30 * 864e5).toISOString();
+    list = list.filter(p => p.created_at && p.created_at > lim);
+  }
+  renderProfiles(list);
+};
+
+function getType(univName) {
+  const e = ETABS.find(x => x.l === univName);
+  return e ? e.t : 'U';
+}
+
+function renderProfiles(list) {
+  const emptyState = document.getElementById('emptyState');
+  const resWrap    = document.getElementById('res-wrap');
+  const resCount   = document.getElementById('res-count');
+  const g          = document.getElementById('pgrid');
+
+  if (emptyState) emptyState.style.display = 'none';
+  if (resWrap)    resWrap.style.display    = 'block';
+  if (resCount)   resCount.textContent =
+    `${list.length} profil${list.length !== 1 ? 's' : ''} trouvé${list.length !== 1 ? 's' : ''}`;
+
+  if (!list.length) {
+    g.innerHTML = `<div class="empty"><div class="ei">😕</div>
+      <h3>Aucun résultat</h3><p>Essayez d'autres critères.</p></div>`;
+    return;
+  }
+
+  // Profil de l'utilisateur connecté
+  const myUid     = currentUser?.id;
+  const myProfile = allProfiles.find(p => p.uid === myUid);
+
+  g.innerHTML = list.map(p => {
+    const isOwn = p.uid === myUid;
+    const ini   = `${p.nom?.[0] || ''}${p.prenom?.[0] || ''}`.toUpperCase();
+    const tA    = getType(p.univActuelle), tS = getType(p.univSouhaitee);
+
+    // ── SCORE DE CORRESPONDANCE ────────────────────────────────
+    // Critères : Univ (obligatoire) + Spécialité + Rang
+    let scoreLabel = '', scoreClass = '', badgeClass = '', isBadge = false;
+
+    if (myProfile && !isOwn) {
+      const matchUniv = p.univActuelle  === myProfile.univSouhaitee &&
+                        p.univSouhaitee === myProfile.univActuelle;
+      const matchSpec = p.specialite === myProfile.specialite;
+      const matchRang = p.rang       === myProfile.rang;
+
+      if (matchUniv) {
+        isBadge = true;
+        if (matchSpec && matchRang) {
+          scoreLabel = '⭐ Correspondance 100%';
+          scoreClass = 'match100';
+          badgeClass = 'm100';
+        } else if (matchSpec) {
+          scoreLabel = '⚡ Correspondance univ + spécialité';
+          scoreClass = 'match';
+          badgeClass = '';
+        } else if (matchRang) {
+          scoreLabel = '⚡ Correspondance univ + rang';
+          scoreClass = 'match';
+          badgeClass = '';
+        } else {
+          scoreLabel = '🔶 Correspondance univ. seulement';
+          scoreClass = 'match';
+          badgeClass = '';
+        }
+      }
+    } else if (!myProfile && !isOwn) {
+      // Pas de profil inscrit → correspondance générique
+      const isM = allProfiles.some(q =>
+        q.univActuelle  === p.univSouhaitee &&
+        q.univSouhaitee === p.univActuelle  &&
+        q.email !== p.email
+      );
+      if (isM) { isBadge = true; scoreLabel = '⚡ Correspondance'; scoreClass = 'match'; }
+    }
+
+    // ── NOTE EXPLICATIVE ──────────────────────────────────────
+    let matchNote = '';
+    if (isBadge && myProfile) {
+      const matchSpec = p.specialite === myProfile.specialite;
+      const matchRang = p.rang       === myProfile.rang;
+      const missList  = [];
+      if (!matchSpec) missList.push(`spécialité (<em>${p.specialite}</em> ≠ <em>${myProfile.specialite}</em>)`);
+      if (!matchRang) missList.push(`rang (<em>${p.rang}</em> ≠ <em>${myProfile.rang}</em>)`);
+
+      matchNote = `<div class="match-note">
+        ${scoreLabel === '⭐ Correspondance 100%'
+          ? `⭐ <strong>Correspondance parfaite !</strong> Universités, spécialité et rang correspondent exactement.`
+          : `⚡ <strong>Poste disponible</strong> — Univ. OK.${missList.length ? ` Différence : ${missList.join(' · ')}.` : ''}`
+        }
+      </div>`;
+    }
+
+    // ── BOUTON CONTACT / SUPPRESSION ─────────────────────────
+    const contactBtn = isOwn
+      ? `<button class="btn-del" onclick="openDeleteModal('${p.id}','${p.uid}')">🗑️ Supprimer mon profil</button>`
+      : `<button class="btn-contact" onclick="revealContact(this,'${encodeURIComponent(p.email)}','${p.nom} ${p.prenom}')">✉️ Contacter</button>`;
+
+    return `<div class="pc ${isOwn ? 'own-profile' : scoreClass}">
+      <div class="pav ${isBadge && !isOwn ? 'm' : ''}">${ini}</div>
+      <div class="pi">
+        <div class="pname">${p.nom} ${p.prenom}${isOwn ? ' <span class="own-tag">Mon profil</span>' : ''}</div>
+        <span class="prank ${isBadge && !isOwn ? 'm' : ''}">${p.rang}</span>
+        <div class="pdet">
+          <span>🎓 ${p.specialite}</span>
+          <span>📅 Recruté(e) en ${p.annee}</span>
+        </div>
+        <div class="ptrans">
+          <div class="ptrans-label">Souhaite permuter :</div>
+          <span><span class="type-tag ${TYPE_CSS[tA]}">${TYPE_LABELS[tA]}</span>${p.univActuelle}</span>
+          <span class="arr">⟶</span>
+          <span class="to"><span class="type-tag ${TYPE_CSS[tS]}">${TYPE_LABELS[tS]}</span>${p.univSouhaitee}</span>
+        </div>
+        ${matchNote}
+        ${contactBtn}
+      </div>
+      ${isBadge && !isOwn ? `<div class="mbadge ${badgeClass}">${scoreLabel}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+window.setFilter = (f, el) => {
+  currentFilter = f;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  if (allProfiles.length) window.doSearch();
+};
+
+/* ════════════════════════════════════════════════════════
+   SUPPRESSION
+════════════════════════════════════════════════════════ */
+window.openDeleteModal = (rowId, uid) => {
+  deleteTargetId = { rowId, uid };
+  document.getElementById('delEmail').value = '';
+  document.getElementById('delPwd').value   = '';
+  document.getElementById('deleteModal').classList.add('open');
+};
+
+window.confirmDelete = async () => {
+  const email = document.getElementById('delEmail').value.trim();
+  const pwd   = document.getElementById('delPwd').value;
+  if (!email || !pwd) { showToast('Remplissez email et mot de passe.', true); return; }
+
+  const { error: authErr } = await sb.auth.signInWithPassword({ email, password: pwd });
+  if (authErr) { showToast('Identifiants incorrects.', true); return; }
+
+  const { error: dbErr } = await sb
+    .from('enseignants')
+    .delete()
+    .eq('id', deleteTargetId.rowId);
+  if (dbErr) { showToast('Erreur suppression : ' + dbErr.message, true); return; }
+
+  // Supprime le compte auth (via la fonction SQL créée dans supabase_setup.sql)
+  await sb.rpc('delete_own_account');
+  await sb.auth.signOut();
+
+  closeModal('deleteModal');
+  showToast('✓ Profil supprimé avec succès.');
+  window.doSearch();
+  loadStats();
+};
+
+/* ════════════════════════════════════════════════════════
+   MOT DE PASSE OUBLIÉ
+════════════════════════════════════════════════════════ */
+window.openForgotModal = () => {
+  document.getElementById('fgtEmail').value = '';
+  document.getElementById('forgotModal').classList.add('open');
+};
+
+window.sendReset = async () => {
+  const email = document.getElementById('fgtEmail').value.trim();
+  if (!email) { showToast('Entrez votre email.', true); return; }
+
+  const { error } = await sb.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin
+  });
+  if (error) { showToast(error.message, true); return; }
+  closeModal('forgotModal');
+  showToast('📧 Email de récupération envoyé !');
+};
+
+/* ════════════════════════════════════════════════════════
+   UTILITAIRES (identiques à l'original)
+════════════════════════════════════════════════════════ */
+/* ════════════════════════════════════════════════════════
+   CONTACT — EMAIL CACHÉ, RÉVÉLÉ AU CLIC
+════════════════════════════════════════════════════════ */
+window.revealContact = (btn, encodedEmail, nom) => {
+  const email = decodeURIComponent(encodedEmail);
+  btn.classList.add('revealed');
+  btn.innerHTML = `📧 ${email}`;
+  btn.onclick = () => {
+    window.location.href = `mailto:${email}?subject=Demande de permutation — ÉchangeAcad&body=Bonjour ${nom},%0D%0A%0D%0AJ'ai trouvé votre profil sur ÉchangeAcad et je souhaite vous contacter au sujet d'une permutation.%0D%0A%0D%0ACordialement`;
+  };
+};
+
+window.closeModal = id => document.getElementById(id).classList.remove('open');
+window.showToast  = (msg, isErr = false) => {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className   = `toast show${isErr ? ' err' : ''}`;
+  setTimeout(() => t.className = 'toast', 3600);
+};
+window.goTo = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+/* ════════════════════════════════════════════════════════
+   EMAIL ADMIN OBFUSQUÉ
+   L'email est assemblé en morceaux pour éviter les bots spam.
+   ⚙️  Remplacez les 3 parties par votre email admin réel.
+════════════════════════════════════════════════════════ */
+const _a = 'admin3dz';          // ← partie 1 de l'email
+const _c = 'gmail.com';      // ← partie 3 (après le .)
+window.revealAdminEmail = function(el) {
+  const email = _a + '@' + _c;
+  el.textContent = email;
+  el.onclick = () => { window.location.href = 'mailto:' + email; };
+  el.title = 'Cliquer pour envoyer un email';
+};
+</script>
+</body>
+</html>
